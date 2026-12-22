@@ -1,6 +1,6 @@
 # AFTER AGI — глава 1: THE BLACKOUT
 
-Играть: https://vitalijtrt.github.io/after-agi/ (после включения GitHub Pages)
+Играть: https://vitalijtrt.github.io/after-agi/
 
 Браузерная 3D-игра на Three.js (ES-модули, без сборки). Запуск: любой статический сервер из этой папки, затем `index.html`.
 
