@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AFTER AGI</title>
+<meta name="claude:search" content="AFTER AGI is a 3D open-world survival adventure set in the real Latvian town of Vangaži after a global blackout. The player walks or cycles through the town, talks to residents, searches buildings and completes ten story missions in first or third person. Realistic summer landscape, pine forest, lake, railway station; Russian interface, touch and keyboard controls. A post-apocalyptic sci-fi action RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="modal">
+<canvas id="c" tabindex="0" aria-label="Игровой мир"></canvas>
+<div id="hurt"></div>
+<div id="hud">
+  <div id="quest"></div>
+  <canvas id="compass" aria-hidden="true"></canvas>
+  <div id="tr"><div id="time"><b id="clock">07:00</b><span id="day"></span></div><nav><button data-a="inv" aria-label="Рюкзак"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 0 1 10 0M5 10a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2v10H5zM9 14h6v3H9z"/></svg></button><button data-a="map" aria-label="Карта"><svg viewBox="0 0 24 24"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg></button><button data-a="log" aria-label="Журнал"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg></button><button data-a="pause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></nav></div>
+  <div id="vit"><div id="v-hp"><i></i><span>Здоровье</span></div><div id="v-hunger"><i></i><span>Сытость</span></div><div id="v-thirst"><i></i><span>Вода</span></div><div id="v-fat"><i></i><span>Силы</span></div><div id="v-temp"><i></i><span>Тепло</span></div></div>
+  <div id="info"><span id="batt" hidden></span><span id="ammo" hidden></span><div id="sig" hidden><span>Сигнал</span><i></i></div></div>
+  <div id="mark" hidden></div><div id="cross" hidden></div>
+  <div id="prompt" hidden><kbd>E</kbd><span id="prompt-t"></span></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns"><button id="b-view" aria-label="Сменить вид"><svg viewBox="0 0 24 24"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="b-eq" aria-label="Сменить предмет"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></button><button id="b-cr" aria-label="Присесть"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6M6 19h12"/></svg></button><button id="b-run" aria-label="Бег"><svg viewBox="0 0 24 24"><path d="m5 6 6 6-6 6M13 6l6 6-6 6"/></svg></button><button id="b-aim" aria-label="Прицел"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button id="b-act" aria-label="Использовать предмет в руках"><svg viewBox="0 0 24 24"><path d="M13 3 6 14h5l-1 7 8-12h-5z"/></svg></button><button id="b-use" aria-label="Действие"><svg viewBox="0 0 24 24"><path d="M8 12V6a1.500 1.500 0 0 1 3 0v5-6a1.500 1.500 0 0 1 3 0v6-4a1.500 1.500 0 0 1 3 0v7c0 4-2 6-5 6s-4-1-6-5l-2-3c-.6-1 .8-2 1.600-1.200z"/></svg><span id="b-use-t"></span></button></div>
+</div>
+<div id="toasts" role="status"></div><div id="title"></div>
+<section id="dlg" hidden><h2 id="dlg-n"></h2><p id="dlg-t"></p><div id="dlg-o"></div></section>
+<div class="scr" id="load"><div class="ld"><h1>AFTER AGI</h1><div id="bar"><i></i></div><p id="ld">Загрузка</p></div></div>
+<div class="scr" id="menu" hidden><div class="mn"><h1>AFTER <br>AGI</h1><p class="sl" lang="en">We turned off the world. But it was already awake.</p><button class="pri" id="b-cont" data-a="cont" hidden>Продолжить</button><button id="b-new" data-a="new">Новая игра</button><button data-a="set">Настройки</button><button data-a="about">Об игре</button><small>Глава 1: THE BLACKOUT · Вангажи, Латвия · 2027</small></div></div>
+<div class="scr side" id="custom" hidden><div class="pn"><h2>Виталий, 41 год</h2><p class="dim">Житель Вангажи. Не герой. Пока просто проснулся.</p><div id="cus"></div><button class="pri" id="cus-b" data-a="cdone">Проснуться</button></div></div>
+<div class="scr" id="inv" hidden><div class="pn wide"><header><h2>Рюкзак</h2><span id="inv-w"></span><button class="x" data-a="close" aria-label="Закрыть">×</button></header><div class="cols"><div id="inv-l"></div><div id="inv-d"></div></div></div></div>
+<div class="scr" id="loot" hidden><div class="pn"><header><h2 id="loot-h"></h2><button class="x" data-a="close" aria-label="Закрыть">×</button></header><div id="loot-l" class="its"></div><button class="pri" id="loot-a" data-a="takeall">Взять всё</button></div></div>
+<div class="scr full" id="map" hidden><canvas id="mapc"></canvas><header><h2>Вангажи</h2><button class="x" data-a="close" aria-label="Закрыть">×</button></header><div id="map-f" hidden></div><small>Картографические данные © участники OpenStreetMap. Нажми на костёр, чтобы дойти до него</small></div>
+<div class="scr" id="log" hidden><div class="pn wide"><header><h2>Журнал</h2><button class="x" data-a="close" aria-label="Закрыть">×</button></header><div class="cols"><div><h4>Сюжет</h4><div id="log-l"></div></div><div><h4>Дела жителей</h4><div id="log-s"></div><h4>Решения и находки</h4><ul id="log-c"></ul></div></div></div></div>
+<div class="scr" id="note" hidden><div class="pn paper"><h2 id="note-h"></h2><p id="note-t"></p><button class="pri" data-a="close">Убрать</button></div></div>
+<div class="scr" id="fire" hidden><div class="pn"><header><h2 id="fire-h">Костёр</h2><button class="x" data-a="close" aria-label="Закрыть">×</button></header><p class="dim">Тепло. Искры уходят вверх и гаснут раньше звёзд.</p><button data-a="wait:1">Посидеть час</button><button data-a="wait:4">Посидеть четыре часа</button><button data-a="cook">Вскипятить воду</button><button data-a="save">Сохранить игру</button></div></div>
+<div class="scr" id="radio" hidden><div class="pn"><header><h2>Приёмник VEF</h2><button class="x" data-a="close" aria-label="Закрыть">×</button></header><div id="rad-f">100.5</div><div id="rad-m"><i></i></div><div class="tune"><button data-a="tune:-0.1" aria-label="Ниже">−</button><input id="freq" type="range" min="88" max="108" step="0.1" value="98" aria-label="Частота"><button data-a="tune:0.1" aria-label="Выше">+</button></div><h4 id="rad-n">Помехи</h4><p id="rad-t"></p></div></div>
+<div class="scr" id="pause" hidden><div class="pn"><h2>Пауза</h2><button class="pri" data-a="close">Продолжить</button><button data-a="save">Сохранить</button><button data-a="set">Настройки</button><button data-a="menu">В главное меню</button></div></div>
+<div class="scr" id="sets" hidden><div class="pn"><h2>Настройки</h2><label>Громкость<input id="snd" type="range" min="0" max="1" step="0.05"></label><label>Чувствительность<input id="sens" type="range" min="0.3" max="2.5" step="0.1"></label><label>Графика<select id="qual"><option value="auto">Авто</option><option value="low">Низкая</option><option value="mid">Средняя</option><option value="high">Высокая</option></select></label><label class="ck"><input id="inv-y" type="checkbox">Инверсия по вертикали</label><label class="ck"><input id="red" type="checkbox">Меньше движения камеры</label><div class="keys"><p>WASD идти · Shift бежать · C присесть · Пробел прыжок · E действие · V вид · F фонарик · Q сменить предмет · R радио · B костёр · I рюкзак · M карта · J журнал</p></div><button class="pri" data-a="back">Назад</button></div></div>
+<div class="scr" id="about" hidden><div class="pn"><h2>Об игре</h2><p>Город построен по данным OpenStreetMap: улицы, контуры зданий, леса, озеро, шоссе A2 и железная дорога стоят на своих местах и в реальном масштабе. Высота домов, фасады и интерьеры додуманы.</p><p>Сюжет, жители и события вымышлены. Упоминания компаний — художественный приём, а не описание реальных событий.</p><p><a href="https://www.openstreetmap.org/copyright">© участники OpenStreetMap, ODbL</a></p><button class="pri" data-a="back">Назад</button></div></div>
+<div class="scr" id="dead" hidden><div class="mn"><h1>Темнота</h1><p id="dead-t" class="sl"></p><button class="pri" data-a="respawn">Очнуться</button></div></div>
+<div class="scr" id="ending" hidden><div class="end"><h1 id="end-h"></h1><p id="end-t"></p><h4>Твои решения</h4><ul id="end-c"></ul><button class="pri" data-a="epi">Вернуться в Вангажи</button><small>Конец первой главы</small></div></div>
+<div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
